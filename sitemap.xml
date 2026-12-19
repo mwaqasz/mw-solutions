@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DEPLOYMENT TASK (required before launch): every address below is the placeholder YOUR-SITE.vercel.app.
+     Replace it with the real Vercel address (ask Claude to set SITE_URL). See DEPLOYMENT-CHECKLIST.md. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://YOUR-SITE.vercel.app/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://YOUR-SITE.vercel.app/about.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://YOUR-SITE.vercel.app/services.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://YOUR-SITE.vercel.app/website-portfolio.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://YOUR-SITE.vercel.app/ai-plagiarism-services.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://YOUR-SITE.vercel.app/process.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://YOUR-SITE.vercel.app/contact.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://YOUR-SITE.vercel.app/privacy-policy.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://YOUR-SITE.vercel.app/terms-and-conditions.html</loc><lastmod>2026-12-18</lastmod></url>
+</urlset>

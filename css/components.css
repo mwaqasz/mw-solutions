@@ -1,0 +1,176 @@
+/* =========================================================
+   MW SOLUTIONS — COMPONENTS
+   Header, navigation, buttons, cards, footer, WhatsApp button.
+   The header and footer are plain HTML in every page, so they
+   keep working even if JavaScript fails to load.
+   ========================================================= */
+
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 12px 28px;
+  font-family: var(--font-body); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.02em;
+  border-radius: 999px; border: 1.5px solid transparent;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s, color 0.25s, border-color 0.25s;
+  text-align: center; cursor: pointer;
+}
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn::after { /* light sweep */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.45) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform 0.7s var(--ease);
+}
+.btn:hover::after { transform: translateX(120%); }
+.btn:hover { transform: translateY(-2px); }
+.btn--gold { background: var(--gold-gradient); color: var(--black); box-shadow: 0 6px 24px rgba(212,160,23,0.28); }
+.btn--gold:hover { color: var(--black); box-shadow: 0 10px 34px rgba(245,200,66,0.45); }
+.btn--outline { background: transparent; color: var(--gold-bright); border-color: var(--gold); }
+.btn--outline:hover { background: rgba(212,160,23,0.12); color: var(--white); border-color: var(--gold-bright); }
+.btn--dark { background: var(--black); color: var(--gold-bright); border-color: var(--black); }
+.btn--dark:hover { color: var(--white); }
+.btn--sm { min-height: 42px; padding: 8px 20px; font-size: 0.88rem; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  border-bottom: 1px solid var(--line-soft);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+/* The blur lives on a background layer: putting backdrop-filter on the header itself
+   would trap the full-screen mobile menu inside the header's height. */
+.site-header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: rgba(0, 0, 0, 0.88);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.site-header.is-scrolled { border-bottom-color: var(--line); box-shadow: 0 8px 30px rgba(0,0,0,0.6); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: var(--header-h); flex-wrap: wrap; }
+
+.brand { display: inline-flex; align-items: center; flex: none; }
+.brand img { width: 60px; height: 60px; border-radius: 50%; }
+@media (min-width: 1080px) { .brand img { width: 64px; height: 64px; } }
+
+/* Navigation — default (no JavaScript, any width): simple wrapping list that always works */
+.nav { width: 100%; padding-bottom: 14px; }
+.nav-list { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+.nav-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 14px; border-radius: 999px;
+  color: var(--white); font-weight: 600; font-size: 0.93rem; letter-spacing: 0.01em;
+  transition: color 0.2s, background 0.2s;
+}
+.nav-link:hover { color: var(--gold-bright); }
+.nav-link[aria-current="page"] { color: var(--gold-bright); }
+.sub-list { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+.sub-list a { display: block; padding: 6px 12px; color: var(--silver); font-size: 0.88rem; border-radius: 6px; }
+.sub-list a:hover { color: var(--gold-bright); }
+.nav-cta { margin-top: 6px; }
+.menu-toggle { display: none; }
+
+/* Desktop navigation (≥1080px) */
+@media (min-width: 1080px) {
+  .nav { width: auto; padding-bottom: 0; display: flex; align-items: center; gap: 14px; }
+  .nav-list { flex-wrap: nowrap; gap: 2px; }
+  .nav-cta { margin-top: 0; }
+  .has-sub { position: relative; }
+  .has-sub > .nav-link::after {
+    content: ""; width: 6px; height: 6px; margin-left: 2px; margin-top: -3px;
+    border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg); transition: transform 0.2s;
+  }
+  .has-sub:hover > .nav-link::after, .has-sub:focus-within > .nav-link::after { transform: rotate(225deg); margin-top: 3px; }
+  .sub-list {
+    position: absolute; top: 100%; left: 0; min-width: 250px;
+    flex-direction: column; flex-wrap: nowrap; gap: 0; padding: 10px;
+    background: var(--charcoal); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+    opacity: 0; visibility: hidden; transform: translateY(8px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  }
+  .has-sub:hover > .sub-list, .has-sub:focus-within > .sub-list { opacity: 1; visibility: visible; transform: none; }
+  .sub-list a { padding: 11px 14px; font-size: 0.92rem; }
+  .sub-list a:hover { background: rgba(212,160,23,0.12); }
+}
+
+/* Mobile / tablet menu (<1080px) — only collapses when the inline menu script has run (class .js) */
+@media (max-width: 1079.98px) {
+  .js .menu-toggle {
+    display: inline-flex; flex-direction: column; justify-content: center; gap: 6px;
+    width: 48px; height: 48px; padding: 0 12px; margin-right: -8px;
+    background: transparent; border: 1px solid var(--line); border-radius: 12px;
+  }
+  .menu-toggle span { display: block; height: 2px; background: var(--gold-bright); border-radius: 2px; transition: transform 0.3s var(--ease), opacity 0.2s; }
+  .menu-open .menu-toggle span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+  .menu-open .menu-toggle span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  .js .nav {
+    position: fixed; inset: var(--header-h) 0 0 0; z-index: 99;
+    width: 100%; padding: 12px var(--gutter) 40px;
+    background: var(--black); overflow-y: auto; -webkit-overflow-scrolling: touch;
+    transform: translateY(-12px); opacity: 0; visibility: hidden;
+  }
+  .js.menu-ready .nav { transition: opacity 0.25s, transform 0.25s var(--ease), visibility 0.25s; }
+  .js.menu-open .nav { opacity: 1; visibility: visible; transform: none; }
+  .js.menu-open { overflow: hidden; }
+  .js .nav-list { flex-direction: column; align-items: stretch; gap: 0; }
+  .js .nav-list > li { border-bottom: 1px solid var(--line-soft); }
+  .js .nav-link { display: flex; padding: 16px 4px; font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; border-radius: 0; }
+  .js .sub-list { flex-direction: column; gap: 0; padding: 0 0 12px 4px; }
+  .js .sub-list a { padding: 10px 4px; font-size: 1rem; }
+  .js .nav-cta { width: 100%; margin-top: 24px; }
+  .js .nav-cta .btn { width: 100%; }
+}
+
+/* ---------- Cards ---------- */
+.card {
+  position: relative; display: flex; flex-direction: column; gap: 16px;
+  padding: clamp(24px, 3vw, 34px);
+  background: linear-gradient(180deg, var(--charcoal-2), var(--charcoal));
+  border: 1px solid var(--line-soft); border-radius: var(--radius);
+  transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
+}
+.card:hover { transform: translateY(-4px); border-color: var(--line); box-shadow: 0 18px 50px rgba(212,160,23,0.10); }
+.card__num { font-family: var(--font-display); font-size: 3rem; line-height: 1; color: var(--gold); opacity: 0.9; }
+.card h3 { font-size: 1.6rem; }
+.card ul li { position: relative; padding-left: 22px; margin-top: 8px; font-size: 0.94rem; }
+.card ul li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 1px; background: var(--gold); }
+.badge {
+  align-self: flex-start; display: inline-block; padding: 4px 12px;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--gold-bright); border: 1px solid var(--line); border-radius: 999px; background: rgba(212,160,23,0.08);
+}
+.section--light .card { background: #fafafa; border-color: #e8e8e8; }
+.section--light .card h3 { color: #0a0a0a; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--ink); border-top: 1px solid var(--line); padding-top: clamp(48px, 6vw, 80px); }
+.footer-grid { display: grid; gap: 40px; padding-bottom: 48px; }
+@media (min-width: 720px)  { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+@media (min-width: 1000px) { .footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; } }
+.footer-brand img { width: 120px; height: 120px; border-radius: 50%; margin-bottom: 18px; }
+.footer-brand p { max-width: 36ch; font-size: 0.95rem; }
+.footer-col h4 { color: var(--gold-bright); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 18px; }
+.footer-col a { display: block; padding: 5px 0; color: var(--silver); font-size: 0.95rem; }
+.footer-col a:hover { color: var(--gold-bright); }
+.footer-col p { font-size: 0.95rem; margin-bottom: 14px; }
+.footer-bottom {
+  border-top: 1px solid var(--line-soft); padding-block: 22px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  font-size: 0.85rem; color: var(--muted);
+}
+
+/* ---------- Floating WhatsApp button (pure CSS/HTML, no JS needed) ---------- */
+.wa-float {
+  position: fixed; right: 18px; bottom: 18px; z-index: 90;
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 56px; padding: 0 20px 0 16px;
+  background: var(--gold-gradient); color: var(--black); font-weight: 800; font-size: 0.92rem;
+  border-radius: 999px; box-shadow: 0 10px 34px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.15) inset;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s;
+}
+.wa-float:hover { color: var(--black); transform: translateY(-3px); box-shadow: 0 14px 40px rgba(245,200,66,0.4); }
+.wa-float svg { width: 26px; height: 26px; }
+@media (max-width: 520px) { .wa-float { padding: 0; width: 56px; justify-content: center; } .wa-float span { display: none; } }

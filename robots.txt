@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /style-guide.html
+
+# DEPLOYMENT TASK: the Sitemap line is added automatically once the real Vercel address is set (see DEPLOYMENT-CHECKLIST.md).
