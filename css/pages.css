@@ -445,3 +445,7 @@ main p a:not([class]) { text-decoration: underline; text-decoration-thickness: 1
    ===================================================================== */
 .grid-solo { display: grid; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 700px) { .grid-solo .card ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; } }
+
+/* Phase 9: sub-headings and code in the Privacy Policy cookies section */
+.legal h3 { font-family: var(--font-body); font-size: 1.08rem; font-weight: 700; color: var(--white); margin: 22px 0 8px; }
+.legal code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; color: var(--gold-bright); }
